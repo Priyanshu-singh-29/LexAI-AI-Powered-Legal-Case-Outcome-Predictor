@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — LexAI Legal Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --bg: #0C0E14;
+    --bg2: #111318;
+    --bg3: #161921;
+    --border: rgba(201,168,76,0.18);
+    --border-dim: rgba(255,255,255,0.07);
+    --text: #F0EBE0;
+    --muted: #8A8680;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 68px;
+    background: rgba(12,14,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-cta { padding: 9px 22px; background: var(--gold); color: #0C0E14 !important; font-weight: 500 !important; border-radius: 4px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  .page-header {
+    padding: 160px 5vw 80px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .page-header-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .page-header-content { position: relative; z-index: 1; }
+  .section-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px,5vw,68px); font-weight: 700; line-height: 1.08; color: var(--text); }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead { font-size: 18px; color: var(--muted); line-height: 1.75; margin-top: 20px; max-width: 500px; font-weight: 300; }
+
+  /* MAIN LAYOUT */
+  .contact-body { padding: 80px 5vw; display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: start; }
+
+  /* FORM */
+  .form-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    padding: 44px;
+  }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .form-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 36px; line-height: 1.6; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+  .form-group label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border-dim);
+    border-radius: 3px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    resize: none;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(138,134,128,0.5); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: #1a1d26;
+  }
+  .form-group select option { background: var(--bg3); color: var(--text); }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
+  .checkbox-row input[type="checkbox"] {
+    width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .checkbox-row label { font-size: 13px; color: var(--muted); line-height: 1.5; cursor: pointer; }
+  .checkbox-row label a { color: var(--gold); text-decoration: none; }
+  .submit-btn {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--gold); color: #0C0E14;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    border: none; border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* SUCCESS STATE */
+  .success-state {
+    display: none; text-align: center; padding: 20px 0;
+  }
+  .success-icon { font-size: 48px; margin-bottom: 20px; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--text); margin-bottom: 10px; }
+  .success-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .info-card {
+    padding: 28px 24px;
+    background: var(--bg2); border: 1px solid var(--border-dim);
+    border-radius: 4px;
+  }
+  .info-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+  .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+  .contact-item:last-child { margin-bottom: 0; }
+  .contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .contact-info h4 { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .contact-info p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .contact-info a { color: var(--gold); text-decoration: none; font-size: 13px; }
+
+  .access-tiers { display: flex; flex-direction: column; gap: 10px; }
+  .tier {
+    padding: 16px 18px;
+    border: 1px solid var(--border-dim); border-radius: 3px;
+    transition: border-color 0.2s;
+  }
+  .tier:hover { border-color: var(--border); }
+  .tier.featured { border-color: var(--border); background: rgba(201,168,76,0.04); }
+  .tier-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .tier-badge { font-size: 10px; padding: 2px 8px; background: rgba(201,168,76,0.12); color: var(--gold); border-radius: 2px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+  .tier-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FAQ */
+  .faq-section { padding: 0 5vw 80px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3.5vw,44px); font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 16px; }
+  h2 em { color: var(--gold); font-style: italic; }
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px,1fr)); gap: 16px; margin-top: 40px; }
+  .faq-item {
+    padding: 26px 24px;
+    background: var(--bg2); border: 1px solid var(--border-dim);
+    border-radius: 3px; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .faq-item:hover { border-color: var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .faq-q h4 { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5; }
+  .faq-toggle { color: var(--gold); font-size: 18px; flex-shrink: 0; transition: transform 0.2s; }
+  .faq-toggle.open { transform: rotate(45deg); }
+  .faq-a { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 14px; display: none; }
+  .faq-a.open { display: block; }
+
+  footer { background: var(--bg); border-top: 1px solid var(--border-dim); padding: 40px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 12px; color: rgba(138,134,128,0.5); }
+  .disclaimer { padding: 14px 5vw; background: rgba(201,168,76,0.04); border-top: 1px solid var(--border); font-size: 11px; color: rgba(138,134,128,0.6); text-align: center; }
+
+  @media (max-width: 900px) {
+    .contact-body { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Lex<span>AI</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Request Access</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content">
+    <div class="section-tag">// Contact &amp; Access</div>
+    <h1>Request<br><em>early access</em></h1>
+    <p class="lead">LexAI is currently in private beta. Tell us about your practice and we'll reach out within 48 hours.</p>
+  </div>
+</div>
+
+<div class="contact-body">
+
+  <div class="form-card">
+    <div id="form-content">
+      <div class="form-title">Access Request</div>
+      <p class="form-subtitle">Fill in your details below. We prioritize law firms and legal practitioners in our beta rollout. All fields marked are required.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="fname" placeholder="Arjun">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lname" placeholder="Sharma">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Professional Email *</label>
+        <input type="email" id="email" placeholder="arjun@lawfirm.com">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Organization *</label>
+          <input type="text" id="org" placeholder="Sharma &amp; Associates">
+        </div>
+        <div class="form-group">
+          <label>Role *</label>
+          <select id="role">
+            <option value="">Select your role</option>
+            <option>Senior Attorney</option>
+            <option>Associate Attorney</option>
+            <option>Solo Practitioner</option>
+            <option>Legal Researcher</option>
+            <option>Law Firm Partner</option>
+            <option>In-House Counsel</option>
+            <option>Academic / Researcher</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Primary Jurisdiction *</label>
+          <select id="jurisdiction">
+            <option value="">Select jurisdiction</option>
+            <option>India — Supreme Court</option>
+            <option>India — High Court</option>
+            <option>India — District Court</option>
+            <option>United States — Federal</option>
+            <option>United States — State</option>
+            <option>United Kingdom</option>
+            <option>European Union</option>
+            <option>Australia</option>
+            <option>Canada</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Practice Area *</label>
+          <select id="practice">
+            <option value="">Select area</option>
+            <option>Criminal Law</option>
+            <option>Civil Litigation</option>
+            <option>Contract &amp; Commercial</option>
+            <option>Family Law</option>
+            <option>Corporate Law</option>
+            <option>Constitutional Law</option>
+            <option>Tax Law</option>
+            <option>IP &amp; Technology</option>
+            <option>Employment Law</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Use Case</label>
+        <textarea id="usecase" rows="4" placeholder="Tell us how you plan to use LexAI — e.g. case triage, settlement negotiation support, due diligence on new clients..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>How did you hear about us?</label>
+        <select id="source">
+          <option value="">Select source</option>
+          <option>LinkedIn</option>
+          <option>Twitter / X</option>
+          <option>Colleague referral</option>
+          <option>Legal conference</option>
+          <option>Google Search</option>
+          <option>News article</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="agree" />
+        <label for="agree">I understand that LexAI outputs are probabilistic estimates and do not constitute legal advice. I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Submit Access Request →</button>
+    </div>
+
+    <div class="success-state" id="success-state">
+      <div class="success-icon">✦</div>
+      <div class="success-title">Request Received</div>
+      <p class="success-text">Thank you for your interest in LexAI. Our team will review your application and reach out to your email within 48 business hours.<br><br>In the meantime, explore our <a href="about.html" style="color:var(--gold);">technical documentation</a> to understand how LexAI works.</p>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="info-card">
+      <h3>Get in touch</h3>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <h4>Email</h4>
+          <a href="mailto:access@lexai.dev">access@lexai.dev</a>
+          <p>For access requests and general inquiries</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🔧</div>
+        <div class="contact-info">
+          <h4>Technical Support</h4>
+          <a href="mailto:support@lexai.dev">support@lexai.dev</a>
+          <p>For API and integration questions</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🤝</div>
+        <div class="contact-info">
+          <h4>Partnerships</h4>
+          <a href="mailto:partners@lexai.dev">partners@lexai.dev</a>
+          <p>For enterprise and academic partnerships</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏱</div>
+        <div class="contact-info">
+          <h4>Response Time</h4>
+          <p>Within 48 business hours for access requests. Within 24 hours for technical issues.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>Access tiers</h3>
+      <div class="access-tiers">
+        <div class="tier">
+          <div class="tier-name">Solo Practitioner<span class="tier-badge">FREE BETA</span></div>
+          <div class="tier-desc">Up to 20 analyses/month. Full feature access during beta period.</div>
+        </div>
+        <div class="tier featured">
+          <div class="tier-name">Law Firm<span class="tier-badge">PRIORITY</span></div>
+          <div class="tier-desc">Unlimited analyses. Team workspace, history export, and attorney feedback loop. Priority review for beta access.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Academic<span class="tier-badge">FREE</span></div>
+          <div class="tier-desc">Full access for educational and research use. Co-authorship opportunities on benchmark research.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Enterprise API<span class="tier-badge">COMING Q4</span></div>
+          <div class="tier-desc">Direct REST API access, SLA guarantees, dedicated infrastructure, and custom model fine-tuning.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card" style="border-color:var(--border);background:rgba(201,168,76,0.03);">
+      <div class="section-tag">// Beta status</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;"></div>
+        <span style="font-size:13px;color:var(--text);font-weight:500;">Private Beta — Active</span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;">We are currently accepting applications from attorneys and legal researchers. Approximately 40 slots remain in the first cohort.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="faq-section">
+  <div class="section-tag">// FAQ</div>
+  <h2>Common <em>questions</em></h2>
+  <div class="faq-grid">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>Is LexAI's output admissible as legal evidence?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">No. LexAI outputs are probabilistic estimates derived from statistical patterns in historical data. They are designed as decision-support tools for attorneys and must be reviewed by a licensed attorney before being acted upon or shared with clients.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>Which jurisdictions are currently supported?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">LexAI currently supports Indian courts (Supreme, High, District), US federal and state courts, UK and Commonwealth courts (England, Wales, Scotland, Ireland, Australia, Canada), and EU courts (CJEU, ECHR). Multilingual support for Hindi, French, Spanish, and German is planned for Q3 2025.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>How is attorney-client privilege protected?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Uploaded case documents are treated as potentially privileged. No human reviewer accesses individual case data. Model training uses only public court records — never user-uploaded documents. All data is encrypted at rest (AES-256) and in transit (TLS 1.3), and users may request hard deletion at any time.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>What accuracy can I expect from the predictions?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Target performance metrics are ROC-AUC &gt;0.85 per class, Macro F1 &gt;0.78, and Brier score &lt;0.12. Accuracy varies significantly by case type and jurisdiction — high-volume case types (common criminal charges, standard civil contract disputes) outperform niche areas with sparse training data. The system surfaces its confidence level explicitly.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>How does the AI strategy generation work?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Strategy is generated by Claude (Anthropic's claude-sonnet-4 model) using a retrieval-augmented generation (RAG) approach. The top retrieved precedents, factor scores, and case details are passed to Claude with a carefully engineered legal strategist prompt. Outputs are grounded in retrieved precedents — reducing hallucination — and evaluated weekly using RAGAS faithfulness scoring (target &gt;0.90).</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>Can I integrate LexAI into our firm's software?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">A direct REST API for enterprise integration is planned for Q4 2025. During the beta, access is via the web interface only. If you're interested in early API access or a custom integration, reach out to partners@lexai.dev with details about your firm's tech stack.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>How do you handle biased or outdated training data?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Models are audited quarterly for demographic bias across protected characteristics (race, gender, geographic region). Monthly retraining incorporates newly published judgments, mitigating jurisdictional drift from judicial appointment changes and legislative reforms. Calibration is re-validated after every retraining cycle.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <h4>Is there a cost for beta access?</h4>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Beta access is free for all approved users during the private beta period. Solo practitioners get up to 20 analyses per month; approved law firms get unlimited access. In exchange, we ask for periodic feedback via the in-app rating system, which is used to improve model quality.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Lex<span>AI</span></div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 LexAI. For educational purposes only.</div>
+</footer>
+<div class="disclaimer">⚠ LexAI outputs are probabilistic estimates. They do not constitute legal advice and must not be presented as such without licensed attorney review.</div>
+
+<style>
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+</style>
+<script>
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const role = document.getElementById('role').value;
+  const jurisdiction = document.getElementById('jurisdiction').value;
+  const agree = document.getElementById('agree').checked;
+  if (!fname || !email || !role || !jurisdiction) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  if (!agree) {
+    alert('Please agree to the terms before submitting.');
+    return;
+  }
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('success-state').style.display = 'block';
+}
+
+function toggleFaq(el) {
+  const toggle = el.querySelector('.faq-toggle');
+  const answer = el.querySelector('.faq-a');
+  toggle.classList.toggle('open');
+  answer.classList.toggle('open');
+}
+</script>
+</body>
+</html>
