@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — LexAI Legal Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --bg: #0C0E14;
+    --bg2: #111318;
+    --bg3: #161921;
+    --border: rgba(201,168,76,0.18);
+    --border-dim: rgba(255,255,255,0.07);
+    --text: #F0EBE0;
+    --muted: #8A8680;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 68px;
+    background: rgba(12,14,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 14px; font-weight: 400; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-cta { padding: 9px 22px; background: var(--gold); color: #0C0E14 !important; font-weight: 500 !important; border-radius: 4px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 160px 5vw 80px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .page-header-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .page-header-content { position: relative; z-index: 1; max-width: 680px; }
+  .section-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px,5vw,68px); font-weight: 700; line-height: 1.08; color: var(--text); }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead { font-size: 18px; color: var(--muted); line-height: 1.75; margin-top: 20px; max-width: 500px; font-weight: 300; }
+
+  section { padding: 80px 5vw; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3.5vw,44px); font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 16px; }
+  h2 em { color: var(--gold); font-style: italic; }
+  .section-lead { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 480px; }
+
+  /* MISSION */
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .mission-text h2 { margin-bottom: 20px; }
+  .mission-text p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .mission-text p strong { color: var(--text); font-weight: 500; }
+  .mission-stat-stack { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .mission-stat {
+    padding: 24px 28px;
+    background: var(--bg2); border: 1px solid var(--border-dim);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+  }
+  .mission-stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); }
+  .mission-stat-desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* ARCHITECTURE */
+  .arch-section { background: var(--bg2); border-top: 1px solid var(--border-dim); border-bottom: 1px solid var(--border-dim); }
+  .arch-layers { display: flex; flex-direction: column; gap: 1px; margin-top: 48px; border: 1px solid var(--border-dim); }
+  .arch-layer {
+    display: grid; grid-template-columns: 160px 1fr;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border-dim);
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .arch-layer:last-child { border-bottom: none; }
+  .arch-layer:hover { background: #1a1d26; }
+  .arch-layer-label {
+    padding: 22px 20px;
+    border-right: 1px solid var(--border-dim);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .layer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--gold);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .layer-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .arch-layer-content { padding: 22px 24px; }
+  .arch-layer-content h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .arch-layer-content p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .arch-layer-content .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .arch-pill {
+    padding: 3px 10px;
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+
+  /* DATA SOURCES */
+  .sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; margin-top: 44px; }
+  .source-card {
+    padding: 22px 20px;
+    background: var(--bg2); border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .source-card:hover { border-color: var(--border); }
+  .source-flag { font-size: 22px; margin-bottom: 10px; }
+  .source-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .source-count { font-family: 'DM Mono', monospace; font-size: 20px; color: var(--gold); margin-bottom: 4px; }
+  .source-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* TEAM */
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .team-card {
+    padding: 32px 24px;
+    background: var(--bg2); border: 1px solid var(--border-dim);
+    border-radius: 2px; text-align: center;
+    transition: border-color 0.25s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .team-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .team-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    border: 2px solid var(--border);
+  }
+  .av-ml { background: rgba(55,138,221,0.12); color: #378ADD; border-color: rgba(55,138,221,0.3); }
+  .av-be { background: rgba(99,153,34,0.12); color: #639922; border-color: rgba(99,153,34,0.3); }
+  .av-fe { background: rgba(201,168,76,0.12); color: var(--gold); border-color: var(--border); }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .team-role { font-size: 12px; color: var(--gold); font-family: 'DM Mono', monospace; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .team-bio { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .team-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; justify-content: center; }
+  .skill-badge { padding: 3px 9px; font-size: 11px; border: 1px solid var(--border-dim); border-radius: 2px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  /* ETHICS */
+  .ethics-section { background: var(--bg2); border-top: 1px solid var(--border-dim); }
+  .ethics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; margin-top: 44px; }
+  .ethics-card {
+    padding: 28px 24px;
+    background: var(--bg3); border: 1px solid var(--border-dim);
+    border-radius: 2px;
+  }
+  .ethics-icon { font-size: 24px; margin-bottom: 14px; }
+  .ethics-card h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+  .ethics-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ROADMAP */
+  .roadmap-list { display: flex; flex-direction: column; gap: 0; margin-top: 44px; border: 1px solid var(--border-dim); border-radius: 2px; overflow: hidden; }
+  .roadmap-row {
+    display: grid; grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid var(--border-dim);
+    transition: background 0.2s;
+  }
+  .roadmap-row:last-child { border-bottom: none; }
+  .roadmap-row:hover { background: var(--bg2); }
+  .roadmap-q { padding: 20px 18px; border-right: 1px solid var(--border-dim); display: flex; align-items: center; justify-content: center; }
+  .q-badge {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .roadmap-content { padding: 20px 24px; }
+  .roadmap-content h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
+  .roadmap-content p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .roadmap-status { display: inline-block; padding: 2px 9px; font-size: 11px; border-radius: 2px; margin-top: 8px; }
+  .status-active { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--border); }
+  .status-upcoming { background: rgba(138,134,128,0.08); color: var(--muted); border: 1px solid var(--border-dim); }
+
+  /* FOOTER */
+  footer { background: var(--bg); border-top: 1px solid var(--border-dim); padding: 40px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 12px; color: rgba(138,134,128,0.5); }
+  .disclaimer { padding: 14px 5vw; background: rgba(201,168,76,0.04); border-top: 1px solid var(--border); font-size: 11px; color: rgba(138,134,128,0.6); text-align: center; }
+
+  @media (max-width: 768px) {
+    .mission-grid, .team-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .arch-layer { grid-template-columns: 1fr; }
+    .arch-layer-label { border-right: none; border-bottom: 1px solid var(--border-dim); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Lex<span>AI</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Request Access</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content">
+    <div class="section-tag">// About LexAI</div>
+    <h1>Democratizing<br><em>legal intelligence</em></h1>
+    <p class="lead">LexAI was built to close the information gap between elite law firms and every other attorney in the courtroom.</p>
+  </div>
+</div>
+
+<section>
+  <div class="mission-grid">
+    <div class="mission-text">
+      <div class="section-tag">// Mission</div>
+      <h2>The problem we're<br><em>solving</em></h2>
+      <p>The legal system suffers from a fundamental <strong>information asymmetry</strong>. Large firms with decades of proprietary case data can predict and navigate outcomes far better than solo practitioners — a structural inequality baked into litigation.</p>
+      <p>Outcomes depend on a vast web of variables: judge history, precedent alignment, evidence quality, jurisdictional bias, and opposing counsel strength. Yet most attorneys still rely on intuition alone.</p>
+      <p>LexAI changes that. By training on <strong>2.1 million historical judgments</strong> across 10+ jurisdictions and layering Claude AI for strategy generation, we give every attorney access to the kind of analytical power once available only to the largest firms.</p>
+    </div>
+    <div class="mission-stat-stack">
+      <div class="mission-stat">
+        <div class="mission-stat-num">23%</div>
+        <div class="mission-stat-desc">Better settlement outcomes for firms using computational legal tools vs. traditional methods (2023 US federal court study)</div>
+      </div>
+      <div class="mission-stat">
+        <div class="mission-stat-num">2.1M</div>
+        <div class="mission-stat-desc">Historical judgments indexed across Indian, US federal, UK/Commonwealth, and EU courts</div>
+      </div>
+      <div class="mission-stat">
+        <div class="mission-stat-num">10+</div>
+        <div class="mission-stat-desc">Jurisdictions covered, with multilingual expansion targeting 15 more in Q3 2025</div>
+      </div>
+      <div class="mission-stat">
+        <div class="mission-stat-num">15yr+</div>
+        <div class="mission-stat-desc">Historical depth of training data, capturing judicial pattern shifts over time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="arch-section">
+  <div style="padding: 0;">
+    <div class="section-tag">// Architecture</div>
+    <h2>Six-layer AI<br><em>intelligence pipeline</em></h2>
+    <p class="section-lead">Every prediction flows through a stack designed for accuracy, speed, and explainability.</p>
+    <div class="arch-layers">
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 01</div>
+          <div class="layer-name">Input</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>Web UI / REST API / PDF Upload</h4>
+          <p>Accepts structured case inputs (type, jurisdiction, evidence, summary) and raw PDF documents. PyMuPDF extracts and normalizes text from uploaded briefs.</p>
+          <div class="pills"><span class="arch-pill">React</span><span class="arch-pill">FastAPI</span><span class="arch-pill">PyMuPDF</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 02</div>
+          <div class="layer-name">NLP</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>Legal-BERT + LongFormer Tokenizer</h4>
+          <p>Domain-adapted transformer tokenizes and encodes legal text. LongFormer handles documents exceeding 512 tokens — full briefs, judgments, and multi-page filings.</p>
+          <div class="pills"><span class="arch-pill">Legal-BERT</span><span class="arch-pill">LongFormer</span><span class="arch-pill">HuggingFace</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 03</div>
+          <div class="layer-name">Retrieval</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>FAISS + pgvector Semantic Search</h4>
+          <p>Encodes input and performs approximate nearest-neighbor search across 2.1M indexed judgment embeddings (IVF+PQ compression) to retrieve the top-50 analogous cases in under 100ms.</p>
+          <div class="pills"><span class="arch-pill">FAISS</span><span class="arch-pill">pgvector</span><span class="arch-pill">SentenceTransformers</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 04</div>
+          <div class="layer-name">Prediction</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>XGBoost Ensemble + Calibration</h4>
+          <p>Structured features (evidence type, case type, jurisdiction, opposition strength — 24 dimensions) scored by XGBoost. Probabilities calibrated with Platt scaling. Meta-classifier fuses BERT + XGBoost outputs.</p>
+          <div class="pills"><span class="arch-pill">XGBoost</span><span class="arch-pill">LightGBM</span><span class="arch-pill">scikit-learn</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 05</div>
+          <div class="layer-name">Generation</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>Claude API — Strategy LLM</h4>
+          <p>A prompt chain passes retrieved precedents, factor scores, and case details to Claude (claude-sonnet-4) to generate the strategic recommendation. Temperature 0.4 for consistency. RAG-grounded to reduce hallucination.</p>
+          <div class="pills"><span class="arch-pill">Claude API</span><span class="arch-pill">LangChain</span><span class="arch-pill">RAGAS</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">
+          <div class="layer-tag">Layer 06</div>
+          <div class="layer-name">Output</div>
+        </div>
+        <div class="arch-layer-content">
+          <h4>Structured JSON Response</h4>
+          <p>Returns verdict, win/settle/loss probabilities, 5 factor scores, key insight, strategy paragraphs, risk tags, confidence level, and precedent IDs — delivered in under 8 seconds end-to-end.</p>
+          <div class="pills"><span class="arch-pill">FastAPI</span><span class="arch-pill">Redis</span><span class="arch-pill">PostgreSQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-tag">// Data Sources</div>
+  <h2>Built on <em>real judgments</em></h2>
+  <p class="section-lead">Our corpus spans the world's most significant legal systems, scraped from authoritative public sources.</p>
+  <div class="sources-grid">
+    <div class="source-card">
+      <div class="source-flag">🇮🇳</div>
+      <div class="source-count">800K+</div>
+      <div class="source-name">Indian Courts</div>
+      <div class="source-desc">Supreme Court, High Courts, and District Courts via Indian Kanoon — criminal and civil</div>
+    </div>
+    <div class="source-card">
+      <div class="source-flag">🇺🇸</div>
+      <div class="source-count">700K+</div>
+      <div class="source-name">US Federal Courts</div>
+      <div class="source-desc">SCOTUS, Circuit Courts, and District Courts via CourtListener and Harvard Caselaw Access Project</div>
+    </div>
+    <div class="source-card">
+      <div class="source-flag">🇬🇧</div>
+      <div class="source-count">300K+</div>
+      <div class="source-name">UK / Commonwealth</div>
+      <div class="source-desc">England, Wales, Scotland, Ireland, Australia, and Canada via BAILII</div>
+    </div>
+    <div class="source-card">
+      <div class="source-flag">🇪🇺</div>
+      <div class="source-count">100K+</div>
+      <div class="source-name">European Union</div>
+      <div class="source-desc">CJEU, ECHR, and General Court decisions via EUR-Lex official gateway</div>
+    </div>
+    <div class="source-card">
+      <div class="source-flag">🌍</div>
+      <div class="source-count">100K+</div>
+      <div class="source-name">Other Jurisdictions</div>
+      <div class="source-desc">CaseMine, regional scrapers, and contributed datasets across additional jurisdictions</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--border-dim);border-bottom:1px solid var(--border-dim);">
+  <div class="section-tag">// Team</div>
+  <h2>Three engineers.<br><em>One mission.</em></h2>
+  <p class="section-lead">LexAI is built by a focused team covering the full stack from data collection to production deployment.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar av-ml">M1</div>
+      <div class="team-name">Member 1</div>
+      <div class="team-role">ML &amp; Data Engineer</div>
+      <div class="team-bio">Owns the entire intelligence pipeline — from scraping 2.1M judgments to training Legal-BERT and building the FAISS semantic index. Runs the monthly RLHF retraining loop using attorney feedback.</div>
+      <div class="team-skills">
+        <span class="skill-badge">Python</span>
+        <span class="skill-badge">PyTorch</span>
+        <span class="skill-badge">HuggingFace</span>
+        <span class="skill-badge">XGBoost</span>
+        <span class="skill-badge">FAISS</span>
+        <span class="skill-badge">WandB</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-be">M2</div>
+      <div class="team-name">Member 2</div>
+      <div class="team-role">Backend &amp; Infra Engineer</div>
+      <div class="team-bio">Builds and maintains the FastAPI service, PostgreSQL schema, Redis caching, and Celery workers. Integrates Claude API for strategy generation. Owns the Kubernetes deployment and CI/CD pipeline.</div>
+      <div class="team-skills">
+        <span class="skill-badge">FastAPI</span>
+        <span class="skill-badge">PostgreSQL</span>
+        <span class="skill-badge">Redis</span>
+        <span class="skill-badge">Docker</span>
+        <span class="skill-badge">K8s</span>
+        <span class="skill-badge">Claude API</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-fe">M3</div>
+      <div class="team-name">Member 3</div>
+      <div class="team-role">Frontend &amp; DevOps</div>
+      <div class="team-bio">Designs and builds the attorney-facing React UI — all 8 components from case input to precedent cards. Owns the full production monitoring stack with Prometheus, Grafana, and Sentry alerting.</div>
+      <div class="team-skills">
+        <span class="skill-badge">React</span>
+        <span class="skill-badge">Tailwind</span>
+        <span class="skill-badge">Recharts</span>
+        <span class="skill-badge">Auth0</span>
+        <span class="skill-badge">Sentry</span>
+        <span class="skill-badge">Grafana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ethics-section">
+  <div class="section-tag">// Responsible AI</div>
+  <h2>Ethics &amp; <em>compliance</em></h2>
+  <p class="section-lead">Legal AI carries unique responsibilities. We've built safeguards into every layer of the system.</p>
+  <div class="ethics-grid">
+    <div class="ethics-card">
+      <div class="ethics-icon">⚠️</div>
+      <h3>Not Legal Advice</h3>
+      <p>All LexAI outputs carry a mandatory disclaimer. The system is a decision-support tool for licensed attorneys, never a replacement for professional judgment.</p>
+    </div>
+    <div class="ethics-card">
+      <div class="ethics-icon">🔍</div>
+      <h3>Bias Auditing</h3>
+      <p>Models are audited quarterly for demographic bias across protected characteristics. Cases where bias-sensitive variables influence predictions are flagged for review.</p>
+    </div>
+    <div class="ethics-card">
+      <div class="ethics-icon">🔒</div>
+      <h3>Data Privacy &amp; GDPR</h3>
+      <p>Case facts are encrypted at rest (AES-256) and in transit (TLS 1.3). Users may request deletion of all stored case data. PII is stripped before storage.</p>
+    </div>
+    <div class="ethics-card">
+      <div class="ethics-icon">🛡️</div>
+      <h3>Attorney-Client Privilege</h3>
+      <p>Uploaded case documents are treated as potentially privileged. No human reviewer accesses individual case data. Training uses only public court records.</p>
+    </div>
+    <div class="ethics-card">
+      <div class="ethics-icon">📋</div>
+      <h3>Explainability</h3>
+      <p>Factor scores and retrieved precedents make every prediction transparent. Attorneys can audit which historical cases influenced the prediction.</p>
+    </div>
+    <div class="ethics-card">
+      <div class="ethics-icon">⚖️</div>
+      <h3>Jurisdictional Compliance</h3>
+      <p>Deployment in each jurisdiction requires legal review of local bar association rules on attorney-AI tool usage, including court disclosure requirements.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-tag">// Roadmap</div>
+  <h2>What's coming<br><em>next</em></h2>
+  <p class="section-lead">LexAI is evolving from outcome prediction toward a full legal intelligence platform.</p>
+  <div class="roadmap-list">
+    <div class="roadmap-row">
+      <div class="roadmap-q"><span class="q-badge">Q3 2025</span></div>
+      <div class="roadmap-content">
+        <h4>Multilingual Support</h4>
+        <p>Hindi, French, Spanish, and German legal text using multilingual-legal-BERT variants. Target: 15 additional jurisdictions.</p>
+        <span class="roadmap-status status-active">In Progress</span>
+      </div>
+    </div>
+    <div class="roadmap-row">
+      <div class="roadmap-q"><span class="q-badge">Q4 2025</span></div>
+      <div class="roadmap-content">
+        <h4>Judge Profile Intelligence</h4>
+        <p>Per-judge behavioral models using historical ruling data — predict outcome probability conditioned on the specific assigned judge.</p>
+        <span class="roadmap-status status-upcoming">Upcoming</span>
+      </div>
+    </div>
+    <div class="roadmap-row">
+      <div class="roadmap-q"><span class="q-badge">Q1 2026</span></div>
+      <div class="roadmap-content">
+        <h4>Real-Time Docket Monitoring</h4>
+        <p>PACER and Indian Kanoon API integration for real-time case status updates and automatic re-analysis as new motions are filed.</p>
+        <span class="roadmap-status status-upcoming">Upcoming</span>
+      </div>
+    </div>
+    <div class="roadmap-row">
+      <div class="roadmap-q"><span class="q-badge">Q2 2026</span></div>
+      <div class="roadmap-content">
+        <h4>Contract Risk Analysis</h4>
+        <p>Extend platform to analyze contracts for litigation risk clauses, unenforceable terms, and liability exposure.</p>
+        <span class="roadmap-status status-upcoming">Upcoming</span>
+      </div>
+    </div>
+    <div class="roadmap-row">
+      <div class="roadmap-q"><span class="q-badge">Q4 2026</span></div>
+      <div class="roadmap-content">
+        <h4>Law Firm Enterprise Suite</h4>
+        <p>Multi-user workspace, portfolio analytics across all firm cases, settlement negotiation simulator, and DMS integration.</p>
+        <span class="roadmap-status status-upcoming">Upcoming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Lex<span>AI</span></div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 LexAI. For educational purposes only.</div>
+</footer>
+<div class="disclaimer">⚠ LexAI outputs are probabilistic estimates. They do not constitute legal advice and must not be presented as such without licensed attorney review.</div>
+
+</body>
+</html>
